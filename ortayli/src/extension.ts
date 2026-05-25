@@ -14,9 +14,28 @@ export function activate(context: vscode.ExtensionContext) {
 	// Now provide the implementation of the command with registerCommand
 	// The commandId parameter must match the command field in package.json
 	const disposable = vscode.commands.registerCommand('ortayli.helloWorld', () => {
-		// The code you place here will be executed every time your command is executed
-		// Display a message box to the user
-		vscode.window.showInformationMessage('Hello World from ortayli!');
+		const editor = vscode.window.activeTextEditor;
+		if (!editor) {
+			vscode.window.showWarningMessage('No active editor found. Open a file and try again.');
+			return;
+		}
+
+		const cursorDescriptions = editor.selections.map((selection, index) => {
+			const position = selection.active;
+			return `Cursor ${index + 1}: line ${position.line + 1}, column ${position.character + 1}`;
+		});
+
+		const functionDescriptions = editor.selections.map((selection, index) => {
+			const position = selection.active;
+			const wordRange = editor.document.getWordRangeAtPosition(position);
+			const word = wordRange ? editor.document.getText(wordRange) : 'No word';
+			return `Cursor ${index + 1}: word "${word}" at line ${position.line + 1}, column ${position.character + 1}`;
+		});
+
+		const message = functionDescriptions.join('\n');
+
+
+		vscode.window.showInformationMessage(message);
 	});
 
 	context.subscriptions.push(disposable);
