@@ -1,0 +1,182 @@
+"buggy_function","fixed_function","error_description"
+"public static int doubleVal(int n) {
+    return n * 2
+}","public static int doubleVal(int n) {
+    return n * 2;
+}","Missing semicolon after return statement"
+"public static double half(double val) {
+    return val / 2.0
+}","public static double half(double val) {
+    return val / 2.0;
+}","Missing semicolon after return statement"
+"public static int addTen(int n) {
+    return n + 10
+}","public static int addTen(int n) {
+    return n + 10;
+}","Missing semicolon after return statement"
+"public static int subFive(int n) {
+    return n - 5
+}","public static int subFive(int n) {
+    return n - 5;
+}","Missing semicolon after return statement"
+"public static boolean isEven(int n) {
+    return n % 2 == 0
+}","public static boolean isEven(int n) {
+    return n % 2 == 0;
+}","Missing semicolon after return statement"
+"public static int sumTo(int n) {
+    int sum = 0;
+    for (int i=1; i<=n; i++) {
+        sum += i;
+    
+    return sum;
+}","public static int sumTo(int n) {
+    int sum = 0;
+    for (int i=1; i<=n; i++) {
+        sum += i;
+    }
+    return sum;
+}","Missing closing brace of for loop"
+"public static boolean hasNegative(int[] arr) {
+    for (int x : arr) {
+        if (x < 0) return true;
+    }
+    return false;
+","public static boolean hasNegative(int[] arr) {
+    for (int x : arr) {
+        if (x < 0) return true;
+    }
+    return false;
+}","Missing closing brace of method"
+"public static int productUpTo(int n) {
+    int prod = 1;
+    int i = 1;
+    while (i <= n) {
+        prod *= i;
+        i++;
+    
+    return prod;
+}","public static int productUpTo(int n) {
+    int prod = 1;
+    int i = 1;
+    while (i <= n) {
+        prod *= i;
+        i++;
+    }
+    return prod;
+}","Missing closing brace of while loop"
+"public static int absSum(int a, int b)
+    return Math.abs(a) + Math.abs(b);
+}","public static int absSum(int a, int b) {
+    return Math.abs(a) + Math.abs(b);
+}","Missing opening brace after method signature"
+"public static int maxAbs(int a, int b)
+    return Math.max(Math.abs(a), Math.abs(b));
+}","public static int maxAbs(int a, int b) {
+    return Math.max(Math.abs(a), Math.abs(b));
+}","Missing opening brace after method signature"
+"public static String getStr(double d) {
+    return String.valueOf(d;
+}","public static String getStr(double d) {
+    return String.valueOf(d);
+}","Missing closing parenthesis in valueOf call"
+"public static int minArrLen(int[] arr1, int[] arr2) {
+    return Math.min(arr1.length, arr2.length;
+}","public static int minArrLen(int[] arr1, int[] arr2) {
+    return Math.min(arr1.length, arr2.length);
+}","Missing closing parenthesis in Math.min call"
+"public static void logErr(String msg) {
+    System.err.println(msg;
+}","public static void logErr(String msg) {
+    System.err.println(msg);
+}","Missing closing parenthesis in println call"
+"public static double roundUp(double n) {
+    return Math.ceil(n;
+}","public static double roundUp(double n) {
+    return Math.ceil(n);
+}","Missing closing parenthesis in Math.ceil call"
+"public static int roundInt(float f) {
+    return Math.round(f;
+}","public static int roundInt(float f) {
+    return Math.round(f);
+}","Missing closing parenthesis in Math.round call"
+"public static String greetName(String name) {
+    return ""Hello,  + name;
+}","public static String greetName(String name) {
+    return ""Hello, "" + name;
+}","Unclosed string literal - missing closing quote"
+"public static String goodbye() {
+    return ""Bye;
+}","public static String goodbye() {
+    return ""Bye"";
+}","Unclosed string literal - missing closing quote"
+"public static int badRet(int a) {
+    return a * 
+}","public static int badRet(int a) {
+    return a * 1;
+}","Dangling operator"
+"public static int missingBracket(int[] arr) {
+    return arr[0;
+}","public static int missingBracket(int[] arr) {
+    return arr[0];
+}","Missing closing bracket"
+"public static int doubleBracket(int[] arr) {
+    return arr[[0];
+}","public static int doubleBracket(int[] arr) {
+    return arr[0];
+}","Extra opening bracket"
+"publc static int returnZero() {
+    return 0;
+}","public static int returnZero() {
+    return 0;
+}","Misspelled keyword: 'publc' instead of 'public'"
+"public static void countUp(int n) {
+    fri (int i=0; i<n; i++) {
+        System.out.println(i);
+    }
+}","public static void countUp(int n) {
+    for (int i=0; i<n; i++) {
+        System.out.println(i);
+    }
+}","Misspelled keyword: 'fri' instead of 'for'"
+"public static int multThree(int a int b int c) {
+    return a * b * c;
+}","public static int multThree(int a, int b, int c) {
+    return a * b * c;
+}","Missing commas between parameters"
+"public static int emptyRet() {
+    return
+}","public static int emptyRet() {
+    return 0;
+}","Missing return value"
+"public static void doubleBrace() {
+    return;
+}
+}","public static void doubleBrace() {
+    return;
+}","Extra closing brace at end of method"
+"public static int add(int a, b) {
+    return a + b;
+}","public static int add(int a, int b) {
+    return a + b;
+}","Missing type for second parameter"
+"public static int bitShiftLeft(int a, int b) {
+    return a << b
+}","public static int bitShiftLeft(int a, int b) {
+    return a << b;
+}","Missing semicolon after return statement"
+"public static int bitShiftRight(int a, int b) {
+    return a >> b
+}","public static int bitShiftRight(int a, int b) {
+    return a >> b;
+}","Missing semicolon after return statement"
+"public static int bitXor(int a, int b) {
+    return a ^ b
+}","public static int bitXor(int a, int b) {
+    return a ^ b;
+}","Missing semicolon after return statement"
+"public static int getMinusOne() {
+    return -1
+}","public static int getMinusOne() {
+    return -1;
+}","Missing semicolon after return statement"

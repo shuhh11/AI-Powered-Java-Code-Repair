@@ -1,0 +1,198 @@
+"buggy_function","fixed_function","error_description"
+"public static int divide(int a, int b) {
+    return a / b
+}","public static int divide(int a, int b) {
+    return a / b;
+}","Missing semicolon after return statement"
+"public static double average(double a, double b) {
+    return (a + b) / 2.0
+}","public static double average(double a, double b) {
+    return (a + b) / 2.0;
+}","Missing semicolon after return statement"
+"public static String charToStr(char c) {
+    return String.valueOf(c)
+}","public static String charToStr(char c) {
+    return String.valueOf(c);
+}","Missing semicolon after return statement"
+"public static boolean isZero(int n) {
+    return n == 0
+}","public static boolean isZero(int n) {
+    return n == 0;
+}","Missing semicolon after return statement"
+"public static int bitAnd(int a, int b) {
+    return a & b
+}","public static int bitAnd(int a, int b) {
+    return a & b;
+}","Missing semicolon after return statement"
+"public static int bitOr(int a, int b) {
+    return a | b
+}","public static int bitOr(int a, int b) {
+    return a | b;
+}","Missing semicolon after return statement"
+"public static int product(int[] arr) {
+    int prod = 1;
+    for (int x : arr) {
+        prod *= x;
+    
+    return prod;
+}","public static int product(int[] arr) {
+    int prod = 1;
+    for (int x : arr) {
+        prod *= x;
+    }
+    return prod;
+}","Missing closing brace of for-each loop"
+"public static boolean allPositive(int[] arr) {
+    for (int x : arr) {
+        if (x <= 0) return false;
+    }
+    return true;
+","public static boolean allPositive(int[] arr) {
+    for (int x : arr) {
+        if (x <= 0) return false;
+    }
+    return true;
+}","Missing closing brace of method"
+"public static int countNeg(int[] arr) {
+    int count = 0;
+    for (int x : arr) {
+        if (x < 0) count++;
+    
+    return count;
+}","public static int countNeg(int[] arr) {
+    int count = 0;
+    for (int x : arr) {
+        if (x < 0) count++;
+    }
+    return count;
+}","Missing closing brace of for-each loop"
+"public static double celToFahr(double c)
+    return c * 9.0 / 5.0 + 32;
+}","public static double celToFahr(double c) {
+    return c * 9.0 / 5.0 + 32;
+}","Missing opening brace after method signature"
+"public static double fahrToCel(double f)
+    return (f - 32) * 5.0 / 9.0;
+}","public static double fahrToCel(double f) {
+    return (f - 32) * 5.0 / 9.0;
+}","Missing opening brace after method signature"
+"public static String toStr(int n) {
+    return String.valueOf(n;
+}","public static String toStr(int n) {
+    return String.valueOf(n);
+}","Missing closing parenthesis in valueOf call"
+"public static int arrLen(int[] arr) {
+    return Math.max(0, arr.length;
+}","public static int arrLen(int[] arr) {
+    return Math.max(0, arr.length);
+}","Missing closing parenthesis in Math.max call"
+"public static void log(String msg) {
+    System.out.println(msg;
+}","public static void log(String msg) {
+    System.out.println(msg);
+}","Missing closing parenthesis in println call"
+"public static double absDouble(double n) {
+    return Math.abs(n;
+}","public static double absDouble(double n) {
+    return Math.abs(n);
+}","Missing closing parenthesis in Math.abs call"
+"public static String helloWorld() {
+    return ""Hello, World!;
+}","public static String helloWorld() {
+    return ""Hello, World!"";
+}","Unclosed string literal - missing closing quote"
+"public static String dash() {
+    return ""----;
+}","public static String dash() {
+    return ""----"";
+}","Unclosed string literal - missing closing quote"
+"public static String space() {
+    return "" ;
+}","public static String space() {
+    return "" "";
+}","Unclosed string literal - missing closing quote"
+"public static int negateVal(int n) {
+    return -n
+}","public static int negateVal(int n) {
+    return -n;
+}","Missing semicolon after return statement"
+"pubilc static boolean isPos(int n) {
+    return n > 0;
+}","public static boolean isPos(int n) {
+    return n > 0;
+}","Misspelled keyword: 'pubilc' instead of 'public'"
+"public static void printArr(int[] arr) {
+    fo (int x : arr) {
+        System.out.println(x);
+    }
+}","public static void printArr(int[] arr) {
+    for (int x : arr) {
+        System.out.println(x);
+    }
+}","Misspelled keyword: 'fo' instead of 'for'"
+"public static int[] copyArr(int[] arr) {
+    int[] copy = nwe int[arr.length];
+    for (int i = 0; i < arr.length; i++) {
+        copy[i] = arr[i];
+    }
+    return copy;
+}","public static int[] copyArr(int[] arr) {
+    int[] copy = new int[arr.length];
+    for (int i = 0; i < arr.length; i++) {
+        copy[i] = arr[i];
+    }
+    return copy;
+}","Misspelled keyword: 'nwe' instead of 'new'"
+"public static int diff(int a int b) {
+    return Math.abs(a - b);
+}","public static int diff(int a, int b) {
+    return Math.abs(a - b);
+}","Missing comma between parameters"
+"public static boolean between(int val int lo int hi) {
+    return val >= lo && val <= hi;
+}","public static boolean between(int val, int lo, int hi) {
+    return val >= lo && val <= hi;
+}","Missing commas between parameters"
+"public static int sign(n) {
+    if (n > 0) return 1;
+    if (n < 0) return -1;
+    return 0;
+}","public static int sign(int n) {
+    if (n > 0) return 1;
+    if (n < 0) return -1;
+    return 0;
+}","Missing type for parameter"
+"public static int sumEven(int n) {
+    int sum = 0;
+    for (int i = 0, i <= n, i += 2) {
+        sum += i;
+    }
+    return sum;
+}","public static int sumEven(int n) {
+    int sum = 0;
+    for (int i = 0; i <= n; i += 2) {
+        sum += i;
+    }
+    return sum;
+}","Using commas instead of semicolons in for loop"
+"public static int badExpr(int a, int b) {
+    return a * b
+}","public static int badExpr(int a, int b) {
+    return a * b;
+}","Missing semicolon after return statement"
+"public static int identity(int n) {
+    return n;
+}
+}","public static int identity(int n) {
+    return n;
+}","Extra closing brace at end of method"
+"public static int firstElem(int[] arr) {
+    return arr[0]
+}","public static int firstElem(int[] arr) {
+    return arr[0];
+}","Missing semicolon after return statement"
+"public static int wrapAdd(int a, int b) {
+    return ((a + b);
+}","public static int wrapAdd(int a, int b) {
+    return (a + b);
+}","Unmatched opening parenthesis"

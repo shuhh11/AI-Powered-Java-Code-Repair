@@ -1,0 +1,787 @@
+"buggy_function","fixed_function","error_description"
+"public static int add(int a, int b) {
+    return a + b
+}","public static int add(int a, int b) {
+    return a + b;
+}","Missing semicolon after return statement"
+"public static int subtract(int a, int b) {
+    return a - b
+}","public static int subtract(int a, int b) {
+    return a - b;
+}","Missing semicolon after return statement"
+"public static double multiply(double a, double b) {
+    double result = a * b
+    return result;
+}","public static double multiply(double a, double b) {
+    double result = a * b;
+    return result;
+}","Missing semicolon after variable declaration"
+"public static int square(int n) {
+    return n * n
+}","public static int square(int n) {
+    return n * n;
+}","Missing semicolon after return statement"
+"public static int cube(int n) {
+    return n * n * n
+}","public static int cube(int n) {
+    return n * n * n;
+}","Missing semicolon after return statement"
+"public static int negate(int n) {
+    return -n
+}","public static int negate(int n) {
+    return -n;
+}","Missing semicolon after return statement"
+"public static int increment(int n) {
+    return n + 1
+}","public static int increment(int n) {
+    return n + 1;
+}","Missing semicolon after return statement"
+"public static int decrement(int n) {
+    return n - 1
+}","public static int decrement(int n) {
+    return n - 1;
+}","Missing semicolon after return statement"
+"public static String toUpper(String s) {
+    return s.toUpperCase()
+}","public static String toUpper(String s) {
+    return s.toUpperCase();
+}","Missing semicolon after return statement"
+"public static String toLower(String s) {
+    return s.toLowerCase()
+}","public static String toLower(String s) {
+    return s.toLowerCase();
+}","Missing semicolon after return statement"
+"public static int strLen(String s) {
+    return s.length()
+}","public static int strLen(String s) {
+    return s.length();
+}","Missing semicolon after return statement"
+"public static double half(double n) {
+    return n / 2.0
+}","public static double half(double n) {
+    return n / 2.0;
+}","Missing semicolon after return statement"
+"public static int modulo(int a, int b) {
+    return a % b
+}","public static int modulo(int a, int b) {
+    return a % b;
+}","Missing semicolon after return statement"
+"public static void printMsg(String msg) {
+    System.out.println(msg)
+}","public static void printMsg(String msg) {
+    System.out.println(msg);
+}","Missing semicolon after method call"
+"public static String concat(String a, String b) {
+    return a + b
+}","public static String concat(String a, String b) {
+    return a + b;
+}","Missing semicolon after return statement"
+"public static double power(double base, double exp) {
+    return Math.pow(base, exp)
+}","public static double power(double base, double exp) {
+    return Math.pow(base, exp);
+}","Missing semicolon after return statement"
+"public static int abs(int n) {
+    return Math.abs(n)
+}","public static int abs(int n) {
+    return Math.abs(n);
+}","Missing semicolon after return statement"
+"public static double sqrt(double n) {
+    return Math.sqrt(n)
+}","public static double sqrt(double n) {
+    return Math.sqrt(n);
+}","Missing semicolon after return statement"
+"public static int maxVal(int a, int b) {
+    int result = Math.max(a, b)
+    return result;
+}","public static int maxVal(int a, int b) {
+    int result = Math.max(a, b);
+    return result;
+}","Missing semicolon after variable assignment"
+"public static int minVal(int a, int b) {
+    int result = Math.min(a, b)
+    return result;
+}","public static int minVal(int a, int b) {
+    int result = Math.min(a, b);
+    return result;
+}","Missing semicolon after variable assignment"
+"public static int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+","public static int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}","Missing closing brace of method"
+"public static int fibonacci(int n) {
+    if (n <= 0) {
+        return 0;
+    } else if (n == 1) {
+        return 1;
+    
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}","public static int fibonacci(int n) {
+    if (n <= 0) {
+        return 0;
+    } else if (n == 1) {
+        return 1;
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}","Missing closing brace of else-if block"
+"public static void countDown(int n) {
+    while (n > 0) {
+        System.out.println(n);
+        n--;
+    
+}","public static void countDown(int n) {
+    while (n > 0) {
+        System.out.println(n);
+        n--;
+    }
+}","Missing closing brace of while loop"
+"public static int sumArray(int[] arr) {
+    int sum = 0;
+    for (int i = 0; i < arr.length; i++) {
+        sum += arr[i];
+    
+    return sum;
+}","public static int sumArray(int[] arr) {
+    int sum = 0;
+    for (int i = 0; i < arr.length; i++) {
+        sum += arr[i];
+    }
+    return sum;
+}","Missing closing brace of for loop"
+"public static int findMax(int[] arr) {
+    int max = arr[0];
+    for (int i = 1; i < arr.length; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+    return max;
+","public static int findMax(int[] arr) {
+    int max = arr[0];
+    for (int i = 1; i < arr.length; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+    return max;
+}","Missing closing brace of method"
+"public static boolean isPrime(int n) {
+    if (n < 2) return false;
+    for (int i = 2; i <= Math.sqrt(n); i++) {
+        if (n % i == 0) return false;
+    
+    return true;
+}","public static boolean isPrime(int n) {
+    if (n < 2) return false;
+    for (int i = 2; i <= Math.sqrt(n); i++) {
+        if (n % i == 0) return false;
+    }
+    return true;
+}","Missing closing brace of for loop"
+"public static String reverse(String s) {
+    StringBuilder sb = new StringBuilder();
+    for (int i = s.length() - 1; i >= 0; i--) {
+        sb.append(s.charAt(i));
+    
+    return sb.toString();
+}","public static String reverse(String s) {
+    StringBuilder sb = new StringBuilder();
+    for (int i = s.length() - 1; i >= 0; i--) {
+        sb.append(s.charAt(i));
+    }
+    return sb.toString();
+}","Missing closing brace of for loop"
+"public static int countVowels(String s) {
+    int count = 0;
+    for (int i = 0; i < s.length(); i++) {
+        char c = Character.toLowerCase(s.charAt(i));
+        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
+            count++;
+        
+    }
+    return count;
+}","public static int countVowels(String s) {
+    int count = 0;
+    for (int i = 0; i < s.length(); i++) {
+        char c = Character.toLowerCase(s.charAt(i));
+        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
+            count++;
+        }
+    }
+    return count;
+}","Missing closing brace of if block"
+"public static boolean isLeapYear(int year) {
+    if (year % 4 == 0) {
+        if (year % 100 == 0) {
+            return year % 400 == 0;
+        }
+        return true;
+    }
+    return false;
+","public static boolean isLeapYear(int year) {
+    if (year % 4 == 0) {
+        if (year % 100 == 0) {
+            return year % 400 == 0;
+        }
+        return true;
+    }
+    return false;
+}","Missing closing brace of method"
+"public static int gcd(int a, int b) {
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    
+    return a;
+}","public static int gcd(int a, int b) {
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}","Missing closing brace of while loop"
+"public static int binarySearch(int[] arr, int target) {
+    int low = 0, high = arr.length - 1;
+    while (low <= high) {
+        int mid = (low + high) / 2;
+        if (arr[mid] == target) return mid;
+        else if (arr[mid] < target) low = mid + 1;
+        else high = mid - 1;
+    
+    return -1;
+}","public static int binarySearch(int[] arr, int target) {
+    int low = 0, high = arr.length - 1;
+    while (low <= high) {
+        int mid = (low + high) / 2;
+        if (arr[mid] == target) return mid;
+        else if (arr[mid] < target) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}","Missing closing brace of while loop"
+"public static void insertionSort(int[] arr) {
+    for (int i = 1; i < arr.length; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    
+}","public static void insertionSort(int[] arr) {
+    for (int i = 1; i < arr.length; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}","Missing closing brace of for loop"
+"public static int linearSearch(int[] arr, int target) {
+    for (int i = 0; i < arr.length; i++) {
+        if (arr[i] == target) {
+            return i;
+        }
+    
+    return -1;
+}","public static int linearSearch(int[] arr, int target) {
+    for (int i = 0; i < arr.length; i++) {
+        if (arr[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}","Missing closing brace of for loop"
+"public static void bubbleSort(int[] arr) {
+    for (int i = 0; i < arr.length - 1; i++) {
+        for (int j = 0; j < arr.length - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+","public static void bubbleSort(int[] arr) {
+    for (int i = 0; i < arr.length - 1; i++) {
+        for (int j = 0; j < arr.length - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}","Missing closing brace of method"
+"public static boolean isEven(int n)
+    return n % 2 == 0;
+}","public static boolean isEven(int n) {
+    return n % 2 == 0;
+}","Missing opening brace after method signature"
+"public static boolean isOdd(int n) {
+    if (n % 2 != 0)
+        return true;
+    } else {
+        return false;
+    }
+}","public static boolean isOdd(int n) {
+    if (n % 2 != 0) {
+        return true;
+    } else {
+        return false;
+    }
+}","Missing opening brace after if condition"
+"public static int maxOfThree(int a, int b, int c)
+    return Math.max(a, Math.max(b, c));
+}","public static int maxOfThree(int a, int b, int c) {
+    return Math.max(a, Math.max(b, c));
+}","Missing opening brace after method signature"
+"public static int minOfThree(int a, int b, int c)
+    return Math.min(a, Math.min(b, c));
+}","public static int minOfThree(int a, int b, int c) {
+    return Math.min(a, Math.min(b, c));
+}","Missing opening brace after method signature"
+"public static boolean isPalindrome(String s) {
+    int left = 0, right = s.length() - 1;
+    while (left < right)
+        if (s.charAt(left) != s.charAt(right)) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    return true;
+}","public static boolean isPalindrome(String s) {
+    int left = 0, right = s.length() - 1;
+    while (left < right) {
+        if (s.charAt(left) != s.charAt(right)) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    return true;
+}","Missing opening brace after while condition"
+"public static int sumOfDigits(int n) {
+    int sum = 0;
+    while (n > 0)
+        sum += n % 10;
+        n /= 10;
+    }
+    return sum;
+}","public static int sumOfDigits(int n) {
+    int sum = 0;
+    while (n > 0) {
+        sum += n % 10;
+        n /= 10;
+    }
+    return sum;
+}","Missing opening brace after while condition"
+"public static int countChar(String s, char target) {
+    int count = 0;
+    for (int i = 0; i < s.length(); i++)
+        if (s.charAt(i) == target) {
+            count++;
+        }
+    }
+    return count;
+}","public static int countChar(String s, char target) {
+    int count = 0;
+    for (int i = 0; i < s.length(); i++) {
+        if (s.charAt(i) == target) {
+            count++;
+        }
+    }
+    return count;
+}","Missing opening brace after for statement"
+"public static String trimStr(String s)
+    return s.trim();
+}","public static String trimStr(String s) {
+    return s.trim();
+}","Missing opening brace after method signature"
+"public static boolean isEmpty(String s)
+    return s == null || s.length() == 0;
+}","public static boolean isEmpty(String s) {
+    return s == null || s.length() == 0;
+}","Missing opening brace after method signature"
+"public static void swap(int[] arr, int i, int j)
+    int temp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = temp;
+}","public static void swap(int[] arr, int i, int j) {
+    int temp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = temp;
+}","Missing opening brace after method signature"
+"public static int parseNum(String s) {
+    return Integer.parseInt(s;
+}","public static int parseNum(String s) {
+    return Integer.parseInt(s);
+}","Missing closing parenthesis in parseInt call"
+"public static double sqrtVal(double n) {
+    return Math.sqrt(n;
+}","public static double sqrtVal(double n) {
+    return Math.sqrt(n);
+}","Missing closing parenthesis in Math.sqrt call"
+"public static double ceilVal(double n) {
+    return Math.ceil(n;
+}","public static double ceilVal(double n) {
+    return Math.ceil(n);
+}","Missing closing parenthesis in Math.ceil call"
+"public static double floorVal(double n) {
+    return Math.floor(n;
+}","public static double floorVal(double n) {
+    return Math.floor(n);
+}","Missing closing parenthesis in Math.floor call"
+"public static long roundVal(double n) {
+    return Math.round(n;
+}","public static long roundVal(double n) {
+    return Math.round(n);
+}","Missing closing parenthesis in Math.round call"
+"public static boolean isNeg(int n) {
+    return n < 0
+}","public static boolean isNeg(int n) {
+    return n < 0;
+}","Missing semicolon after return statement"
+"public static char getChar(String s, int i) {
+    return s.charAt(i;
+}","public static char getChar(String s, int i) {
+    return s.charAt(i);
+}","Missing closing parenthesis in charAt call"
+"public static String subStr(String s, int start) {
+    return s.substring(start;
+}","public static String subStr(String s, int start) {
+    return s.substring(start);
+}","Missing closing parenthesis in substring call"
+"public static int findIndex(String s, String target) {
+    return s.indexOf(target;
+}","public static int findIndex(String s, String target) {
+    return s.indexOf(target);
+}","Missing closing parenthesis in indexOf call"
+"public static boolean isEqual(String a, String b) {
+    return a.equals(b;
+}","public static boolean isEqual(String a, String b) {
+    return a.equals(b);
+}","Missing closing parenthesis in equals call"
+"public static boolean hasSubstr(String s, String sub) {
+    return s.contains(sub;
+}","public static boolean hasSubstr(String s, String sub) {
+    return s.contains(sub);
+}","Missing closing parenthesis in contains call"
+"public static String greet(String name) {
+    return ""Hello, "" + name + ""!;
+}","public static String greet(String name) {
+    return ""Hello, "" + name + ""!"";
+}","Unclosed string literal - missing closing quote"
+"public static String getDefault() {
+    return ""default;
+}","public static String getDefault() {
+    return ""default"";
+}","Unclosed string literal - missing closing quote"
+"public static void logError(String msg) {
+    System.out.println(""ERROR: "" + msg);
+    System.err.println(""logged error);
+}","public static void logError(String msg) {
+    System.out.println(""ERROR: "" + msg);
+    System.err.println(""logged error"");
+}","Unclosed string literal - missing closing quote"
+"public static String formatPrice(double price) {
+    return ""$"" + String.format(""%.2f, price);
+}","public static String formatPrice(double price) {
+    return ""$"" + String.format(""%.2f"", price);
+}","Unclosed string literal - missing closing quote"
+"public static String getPath() {
+    return ""/home/user/docs;
+}","public static String getPath() {
+    return ""/home/user/docs"";
+}","Unclosed string literal - missing closing quote"
+"public static String wrapBrackets(String s) {
+    return ""["" + s + ""];
+}","public static String wrapBrackets(String s) {
+    return ""["" + s + ""]"";
+}","Unclosed string literal - missing closing quote"
+"public static String getPrefix() {
+    return ""pre_;
+}","public static String getPrefix() {
+    return ""pre_"";
+}","Unclosed string literal - missing closing quote"
+"public static String getSuffix() {
+    return ""_suf;
+}","public static String getSuffix() {
+    return ""_suf"";
+}","Unclosed string literal - missing closing quote"
+"public static String emptyStr() {
+    return """"
+}","public static String emptyStr() {
+    return """";
+}","Missing semicolon after return statement"
+"public static String separator() {
+    return ""---;
+}","public static String separator() {
+    return ""---"";
+}","Unclosed string literal - missing closing quote"
+"public static int addInts(int a, int b) {
+    retrun a + b;
+}","public static int addInts(int a, int b) {
+    return a + b;
+}","Misspelled keyword: 'retrun' instead of 'return'"
+"pubilc static double subtractDoubles(double a, double b) {
+    return a - b;
+}","public static double subtractDoubles(double a, double b) {
+    return a - b;
+}","Misspelled keyword: 'pubilc' instead of 'public'"
+"public statc long multiplyLongs(long a, long b) {
+    return a * b;
+}","public static long multiplyLongs(long a, long b) {
+    return a * b;
+}","Misspelled keyword: 'statc' instead of 'static'"
+"public static void printHello() {
+    System.out.println(""Hello"")
+}","public static void printHello() {
+    System.out.println(""Hello"");
+}","Missing semicolon after println call"
+"public static int getLen(int[] arr) {
+    retrun arr.length;
+}","public static int getLen(int[] arr) {
+    return arr.length;
+}","Misspelled keyword: 'retrun' instead of 'return'"
+"public static int[] makeArray(int size) {
+    return nwe int[size];
+}","public static int[] makeArray(int size) {
+    return new int[size];
+}","Misspelled keyword: 'nwe' instead of 'new'"
+"public static void printNums(int n) {
+    fo (int i = 0; i < n; i++) {
+        System.out.println(i);
+    }
+}","public static void printNums(int n) {
+    for (int i = 0; i < n; i++) {
+        System.out.println(i);
+    }
+}","Misspelled keyword: 'fo' instead of 'for'"
+"public static boolean isNull(Object obj) {
+    return obj == null
+}","public static boolean isNull(Object obj) {
+    return obj == null;
+}","Missing semicolon after return statement"
+"public static void countUp(int n) {
+    int i = 0;
+    whle (i < n) {
+        System.out.println(i);
+        i++;
+    }
+}","public static void countUp(int n) {
+    int i = 0;
+    while (i < n) {
+        System.out.println(i);
+        i++;
+    }
+}","Misspelled keyword: 'whle' instead of 'while'"
+"public static int findFirst(int[] arr, int target) {
+    for (int i = 0; i < arr.length; i++) {
+        if (arr[i] == target) {
+            return i;
+        }
+    
+    return -1;
+}","public static int findFirst(int[] arr, int target) {
+    for (int i = 0; i < arr.length; i++) {
+        if (arr[i] == target) {
+            return i;
+        }
+    }
+    return -1;
+}","Missing closing brace of for loop"
+"public static void loopBreak(int[] arr) {
+    for (int i = 0; i < arr.length; i++) {
+        if (arr[i] < 0)
+            break;
+        }
+    }
+}","public static void loopBreak(int[] arr) {
+    for (int i = 0; i < arr.length; i++) {
+        if (arr[i] < 0) {
+            break;
+        }
+    }
+}","Missing opening brace after if condition"
+"public static void skipNeg(int[] arr) {
+    for (int i = 0; i < arr.length; i++) {
+        if (arr[i] < 0) {
+            continue;
+        
+        System.out.println(arr[i]);
+    }
+}","public static void skipNeg(int[] arr) {
+    for (int i = 0; i < arr.length; i++) {
+        if (arr[i] < 0) {
+            continue;
+        }
+        System.out.println(arr[i]);
+    }
+}","Missing closing brace of if block"
+"public statc int doubleIt(int n) {
+    return n * 2;
+}","public static int doubleIt(int n) {
+    return n * 2;
+}","Misspelled keyword: 'statc' instead of 'static'"
+"pubilc static int tripleIt(int n) {
+    return n * 3;
+}","public static int tripleIt(int n) {
+    return n * 3;
+}","Misspelled keyword: 'pubilc' instead of 'public'"
+"public static int[] createFilled(int size, int val) {
+    int[] arr = nwe int[size];
+    for (int i = 0; i < size; i++) {
+        arr[i] = val;
+    }
+    return arr;
+}","public static int[] createFilled(int size, int val) {
+    int[] arr = new int[size];
+    for (int i = 0; i < size; i++) {
+        arr[i] = val;
+    }
+    return arr;
+}","Misspelled keyword: 'nwe' instead of 'new'"
+"public static int addTwo(int a int b) {
+    return a + b;
+}","public static int addTwo(int a, int b) {
+    return a + b;
+}","Missing comma between parameters"
+"public static int subtractTwo(int a int b) {
+    return a - b;
+}","public static int subtractTwo(int a, int b) {
+    return a - b;
+}","Missing comma between parameters"
+"public static int multiplyTwo(int a int b) {
+    return a * b;
+}","public static int multiplyTwo(int a, int b) {
+    return a * b;
+}","Missing comma between parameters"
+"public static int maxTwo(int a int b) {
+    return a > b ? a : b;
+}","public static int maxTwo(int a, int b) {
+    return a > b ? a : b;
+}","Missing comma between parameters"
+"public static int minTwo(int a int b) {
+    return a < b ? a : b;
+}","public static int minTwo(int a, int b) {
+    return a < b ? a : b;
+}","Missing comma between parameters"
+"public static double powTwo(double base double exp) {
+    return Math.pow(base, exp);
+}","public static double powTwo(double base, double exp) {
+    return Math.pow(base, exp);
+}","Missing comma between parameters"
+"public static String subRange(String s int start int end) {
+    return s.substring(start, end);
+}","public static String subRange(String s, int start, int end) {
+    return s.substring(start, end);
+}","Missing commas between parameters"
+"public static int clamp(int val int min int max) {
+    return Math.max(min, Math.min(max, val));
+}","public static int clamp(int val, int min, int max) {
+    return Math.max(min, Math.min(max, val));
+}","Missing commas between parameters"
+"public static int addNums(a, int b) {
+    return a + b;
+}","public static int addNums(int a, int b) {
+    return a + b;
+}","Missing type for first parameter"
+"public static int multiplyNums(int a, b) {
+    return a * b;
+}","public static int multiplyNums(int a, int b) {
+    return a * b;
+}","Missing type for second parameter"
+"public static String joinStr(a, String b) {
+    return a + b;
+}","public static String joinStr(String a, String b) {
+    return a + b;
+}","Missing type for first parameter"
+"public static int arrSum(arr) {
+    int sum = 0;
+    for (int x : arr) sum += x;
+    return sum;
+}","public static int arrSum(int[] arr) {
+    int sum = 0;
+    for (int x : arr) sum += x;
+    return sum;
+}","Missing type for parameter"
+"public static boolean checkVal(val) {
+    return val > 0;
+}","public static boolean checkVal(int val) {
+    return val > 0;
+}","Missing type for parameter"
+"public static double toDouble(n) {
+    return (double) n;
+}","public static double toDouble(int n) {
+    return (double) n;
+}","Missing type for parameter"
+"public static int sumRange(int start, int end) {
+    int sum = 0;
+    for (int i = start, i <= end, i++) {
+        sum += i;
+    }
+    return sum;
+}","public static int sumRange(int start, int end) {
+    int sum = 0;
+    for (int i = start; i <= end; i++) {
+        sum += i;
+    }
+    return sum;
+}","Using commas instead of semicolons in for loop"
+"public static int countDown2(int n) {
+    int count = 0;
+    for (int i = n, i > 0, i--) {
+        count++;
+    }
+    return count;
+}","public static int countDown2(int n) {
+    int count = 0;
+    for (int i = n; i > 0; i--) {
+        count++;
+    }
+    return count;
+}","Using commas instead of semicolons in for loop"
+"public static void fillArray(int[] arr, int val) {
+    for (int i = 0, i < arr.length, i++) {
+        arr[i] = val;
+    }
+}","public static void fillArray(int[] arr, int val) {
+    for (int i = 0; i < arr.length; i++) {
+        arr[i] = val;
+    }
+}","Using commas instead of semicolons in for loop"
+"public static boolean contains(int[] arr, int target) {
+    for (int i = 0, i < arr.length, i++) {
+        if (arr[i] == target) return true;
+    }
+    return false;
+}","public static boolean contains(int[] arr, int target) {
+    for (int i = 0; i < arr.length; i++) {
+        if (arr[i] == target) return true;
+    }
+    return false;
+}","Using commas instead of semicolons in for loop"
+"public static int wrongOp(int a, int b) {
+    return a +* b;
+}","public static int wrongOp(int a, int b) {
+    return a + b;
+}","Extra operator: '+*' instead of '+'"
+"public static int doubleAdd(int a, int b, int c) {
+    return a + b +;
+}","public static int doubleAdd(int a, int b, int c) {
+    return a + b + c;
+}","Dangling operator: '+;' at end of expression"
