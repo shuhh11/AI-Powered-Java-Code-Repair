@@ -324,7 +324,11 @@ Please analyze this code and provide the bugfix details according to your schema
 
       // Strip trailing slash if present
       const cleanApiUrl = apiUrl.replace(/\/$/, "");
-      const urlToFetch = `${cleanApiUrl}/chat/completions`;
+      const targetUrl = `${cleanApiUrl}/chat/completions`;
+      
+      // Use corsproxy.io to completely bypass Ngrok's browser CORS restrictions 
+      // without needing a dedicated backend server file.
+      const urlToFetch = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
       
       const response = await fetch(urlToFetch, {
         method: "POST",
