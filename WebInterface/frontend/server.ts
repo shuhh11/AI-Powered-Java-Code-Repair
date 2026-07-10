@@ -9,18 +9,15 @@ app.use(express.json());
 
 const PORT = 3000;
 
-// Custom Model API config from environment variables
 const MODEL_API_URL = process.env.MODEL_API_URL || "http://localhost:11434/v1";
 const MODEL_API_KEY = process.env.MODEL_API_KEY || "";
 const DEFAULT_MODEL = process.env.DEFAULT_MODEL || "ft-bugpatch-llama3-8b";
 
-// Helper function to robustly parse JSON output from models
 function parseJSONContent(text: string) {
   const trimmed = text.trim();
   try {
     return JSON.parse(trimmed);
   } catch (e) {
-    // Try to extract JSON from markdown code block if model wrapped it
     const jsonMatch = trimmed.match(/```json\s*([\s\S]*?)\s*```/) || trimmed.match(/```\s*([\s\S]*?)\s*```/);
     if (jsonMatch) {
       try {
@@ -33,7 +30,6 @@ function parseJSONContent(text: string) {
   }
 }
 
-// REST API endpoint to analyze and correct code bugs
 app.post("/api/fix-bug", async (req, res) => {
   const { code, language, model = DEFAULT_MODEL } = req.body;
 
