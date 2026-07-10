@@ -153,6 +153,25 @@ const validateIsSingleJavaFunction = (codeText: string): { isValid: boolean; rea
   return { isValid: true };
 };
 
+// Helper function to robustly parse JSON output from models
+function parseJSONContent(text: string) {
+  const trimmed = text.trim();
+  try {
+    return JSON.parse(trimmed);
+  } catch (e) {
+    // Try to extract JSON from markdown code block if model wrapped it
+    const jsonMatch = trimmed.match(/```json\s*([\s\S]*?)\s*```/) || trimmed.match(/```\s*([\s\S]*?)\s*```/);
+    if (jsonMatch) {
+      try {
+        return JSON.parse(jsonMatch[1].trim());
+      } catch (innerError) {
+        // Fall through
+      }
+    }
+    throw e;
+  }
+}
+
 export default function WorkspaceView({
   onAddFixToHistory,
   onLogSystem,
@@ -263,22 +282,64 @@ export default function WorkspaceView({
     onLogSystem(`Started AI function analysis using ${model}...`, 'info');
 
     try {
-      const response = await fetch('/api/fix-bug', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          code: code,
-          language: 'java',
-          model: model
-        })
+      const MODEL_API_URL = import.meta.env.VITE_MODEL_API_URL || "http://localhost:11434/v1";
+      const MODEL_API_KEY = import.meta.env.VITE_MODEL_API_KEY || "";
+      const language = 'java';
+      
+      const systemPrompt = `You are BugPatch, an expert developer and automated bug correction engine.
+Your goal is to parse the user's provided code (written in ${language}), find any syntax or logical bugs, and output the correct version along with a highly precise diff.
+
+You must reply with a JSON object conforming exactly to this schema:
+- explanation: A concise, technical explanation of the identified bug and the fix (1-3 sentences).
+- fixedCode: The complete, revised content of the code file.
+- diffLines: An array of all lines from the reconstructed diff, tracking original unchanged lines, removed lines, and added lines in sequence.
+  Each line in diffLines must have:
+    - type: 'normal' (for unchanged context lines), 'removed' (for lines in original that are replaced, with no '+' prefix, maybe '-' prefix), 'added' (for replacement lines, with a '+' prefix).
+    - text: The actual line content (including spacing/indentation, optional + or - prefix). Make sure all code lines are accounted for from beginning to end so the user can see the full file.
+`;
+
+      const userPrompt = `Language: ${language}
+Code:
+\`\`\`${language}
+${code}
+\`\`\`
+Please analyze this code and provide the bugfix details according to your schema instructions.`;
+
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+        "ngrok-skip-browser-warning": "true",
+      };
+      if (MODEL_API_KEY) {
+        headers["Authorization"] = `Bearer ${MODEL_API_KEY}`;
+      }
+
+      const payload = {
+        model: model,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt }
+        ],
+        response_format: { type: "json_object" }
+      };
+
+      const response = await fetch(`${MODEL_API_URL}/chat/completions`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(payload)
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Server returns error status");
+        const errorText = await response.text();
+        throw new Error(`Model API error (${response.status}): ${errorText}`);
       }
 
-      const data = await response.json();
+      const responseData: any = await response.json();
+      const responseText = responseData.choices?.[0]?.message?.content;
+      if (!responseText) {
+        throw new Error("No response content generated from the model.");
+      }
+
+      const data = parseJSONContent(responseText);
       
       // Update state
       setFixResult({
