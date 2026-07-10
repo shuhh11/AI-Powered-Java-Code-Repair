@@ -65,6 +65,7 @@ Please analyze this code and provide the bugfix details according to your schema
 
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
+      "ngrok-skip-browser-warning": "true",
     };
     if (MODEL_API_KEY) {
       headers["Authorization"] = `Bearer ${MODEL_API_KEY}`;
