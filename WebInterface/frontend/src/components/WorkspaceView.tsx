@@ -359,11 +359,23 @@ Please analyze this code and provide the bugfix details according to your schema
 
       const data = parseJSONContent(responseText);
       
+      let computedDiffs = data.diffLines || [];
+      if (computedDiffs.length === 0 || (computedDiffs.length === 1 && computedDiffs[0].text.includes("Successfully processed"))) {
+        computedDiffs = [];
+        const oldLines = code.split('\n');
+        const newLines = (data.fixedCode || code).split('\n');
+        
+        // Simple fallback diff: show old code as removed, new code as added
+        oldLines.forEach(line => computedDiffs.push({ type: 'removed', text: line }));
+        computedDiffs.push({ type: 'normal', text: '' }); // empty separator
+        newLines.forEach(line => computedDiffs.push({ type: 'added', text: line }));
+      }
+
       // Update state
       setFixResult({
         explanation: data.explanation || "No logical bugs found, structural verification checks passed.",
         fixedCode: data.fixedCode || code,
-        diffLines: data.diffLines || []
+        diffLines: computedDiffs
       });
 
       // Save to History with custom readable identifier instead of artificial filename
