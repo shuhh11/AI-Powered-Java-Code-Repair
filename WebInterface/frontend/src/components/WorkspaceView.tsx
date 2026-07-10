@@ -322,7 +322,8 @@ Please analyze this code and provide the bugfix details according to your schema
         response_format: { type: "json_object" }
       };
 
-      const response = await fetch(`${MODEL_API_URL}/chat/completions`, {
+      const urlToFetch = `${MODEL_API_URL}/chat/completions`;
+      const response = await fetch(urlToFetch, {
         method: "POST",
         headers,
         body: JSON.stringify(payload)
@@ -330,13 +331,18 @@ Please analyze this code and provide the bugfix details according to your schema
 
       if (!response.ok) {
         const errorText = await response.text();
-        throw new Error(`Model API error (${response.status}): ${errorText}`);
+        throw new Error(`Model API error (${response.status}) at ${urlToFetch}: ${errorText.substring(0, 100)}...`);
       }
 
-      const responseData: any = await response.json();
-      const responseText = responseData.choices?.[0]?.message?.content;
-      if (!responseText) {
-        throw new Error("No response content generated from the model.");
+      let responseText = "";
+      try {
+        const responseData: any = await response.json();
+        responseText = responseData.choices?.[0]?.message?.content;
+        if (!responseText) {
+          throw new Error(`No response content generated. URL was: ${urlToFetch}`);
+        }
+      } catch (jsonErr: any) {
+        throw new Error(`JSON Parse Error at ${urlToFetch}: ${jsonErr.message}`);
       }
 
       const data = parseJSONContent(responseText);
