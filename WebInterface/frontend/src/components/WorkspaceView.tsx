@@ -326,14 +326,19 @@ Please analyze this code and provide the bugfix details according to your schema
       const cleanApiUrl = apiUrl.replace(/\/$/, "");
       const targetUrl = `${cleanApiUrl}/chat/completions`;
       
-      // Use corsproxy.io to completely bypass Ngrok's browser CORS restrictions 
-      // without needing a dedicated backend server file.
-      const urlToFetch = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
+      // Use our dedicated Vercel serverless proxy to bypass browser CORS completely
+      const urlToFetch = `/api/proxy`;
       
       const response = await fetch(urlToFetch, {
         method: "POST",
-        headers,
-        body: JSON.stringify(payload)
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          targetUrl,
+          payload,
+          apiKey: MODEL_API_KEY
+        })
       });
 
       if (!response.ok) {
