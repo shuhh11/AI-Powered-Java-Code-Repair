@@ -183,7 +183,8 @@ export default function WorkspaceView({
 }: WorkspaceViewProps) {
   // Config States (Internally static to Java as mandated)
   const [code, setCode] = useState(DEFAULT_JAVA_CODE);
-  const [model, setModel] = useState("ft-bugpatch-llama3-8b");
+  const [model, setModel] = useState("custom-local-model");
+  const [apiUrl, setApiUrl] = useState(import.meta.env.VITE_MODEL_API_URL || "http://localhost:11434/v1");
 
   // REFS for sync scrolling and syntax highlighting editor
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -282,7 +283,6 @@ export default function WorkspaceView({
     onLogSystem(`Started AI function analysis using ${model}...`, 'info');
 
     try {
-      const MODEL_API_URL = import.meta.env.VITE_MODEL_API_URL || "http://localhost:11434/v1";
       const MODEL_API_KEY = import.meta.env.VITE_MODEL_API_KEY || "";
       const language = 'java';
       
@@ -322,7 +322,10 @@ Please analyze this code and provide the bugfix details according to your schema
         response_format: { type: "json_object" }
       };
 
-      const urlToFetch = `${MODEL_API_URL}/chat/completions`;
+      // Strip trailing slash if present
+      const cleanApiUrl = apiUrl.replace(/\/$/, "");
+      const urlToFetch = `${cleanApiUrl}/chat/completions`;
+      
       const response = await fetch(urlToFetch, {
         method: "POST",
         headers,
@@ -415,25 +418,41 @@ Please analyze this code and provide the bugfix details according to your schema
   return (
     <div className="flex-1 flex flex-col min-w-0 bg-[#131313] relative overflow-hidden h-full">
       {/* Dynamic Top Bar Selection */}
-      <div className="bg-[#1c1b1b] border-b border-[#3f4851] flex flex-wrap gap-2 items-center justify-between px-4 h-12 shrink-0 z-10">
+      <div className="bg-[#1c1b1b] border-b border-[#3f4851] flex flex-wrap gap-4 items-center px-4 h-14 shrink-0 z-10">
         <div className="flex items-center gap-3">
           <Braces size={16} className="text-[#33b1ff]" />
           <span className="font-mono text-xs font-semibold text-[#e5e2e1]">Java Function Debug Workspace</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex-1"></div>
+
+        <div className="flex items-center gap-4">
+          {/* API URL Input */}
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[10px] text-[#bec7d3] hidden sm:inline">BACKEND API:</span>
+            <input
+              type="text"
+              value={apiUrl}
+              onChange={(e) => setApiUrl(e.target.value)}
+              className="bg-[#201f1f] text-[#bec7d3] text-xs font-mono py-1 px-2 border border-[#3f4851] rounded w-64 focus:outline-none focus:border-[#33b1ff]"
+              placeholder="e.g. https://xxx.ngrok.app/v1"
+            />
+          </div>
+
           {/* Model Selection */}
-          <span className="font-mono text-[10px] text-[#bec7d3] hidden sm:inline">MODEL:</span>
-          <select
-            value={model}
-            onChange={(e) => setModel(e.target.value)}
-            className="bg-[#201f1f] text-[#bec7d3] text-xs font-mono py-1 px-2 border border-[#3f4851] rounded cursor-pointer hover:text-[#e5e2e1] focus:outline-none"
-          >
-            <option value="ft-bugpatch-llama3-8b">ft-bugpatch-llama3-8b (Llama 3 8B)</option>
-            <option value="ft-bugpatch-deepseek-7b">ft-bugpatch-deepseek-7b (DeepSeek 7B)</option>
-            <option value="ft-bugpatch-mistral-7b">ft-bugpatch-mistral-7b (Mistral 7B)</option>
-            <option value="custom-local-model">custom-local-model (Custom Local Model)</option>
-          </select>
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[10px] text-[#bec7d3] hidden sm:inline">MODEL:</span>
+            <select
+              value={model}
+              onChange={(e) => setModel(e.target.value)}
+              className="bg-[#201f1f] text-[#bec7d3] text-xs font-mono py-1 px-2 border border-[#3f4851] rounded cursor-pointer hover:text-[#e5e2e1] focus:outline-none"
+            >
+              <option value="custom-local-model">custom-local-model</option>
+              <option value="ft-bugpatch-llama3-8b">ft-bugpatch-llama3-8b</option>
+              <option value="ft-bugpatch-deepseek-7b">ft-bugpatch-deepseek-7b</option>
+              <option value="ft-bugpatch-mistral-7b">ft-bugpatch-mistral-7b</option>
+            </select>
+          </div>
 
           {/* Trigger Button */}
           <button
