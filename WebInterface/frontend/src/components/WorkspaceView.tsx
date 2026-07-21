@@ -654,7 +654,7 @@ Please analyze this code and provide the bugfix details according to your schema
                       }}
                     >
                       {fixResult.diffLines && fixResult.diffLines.length > 0 ? (
-                        <div className="min-w-max w-full">
+                        <div className="w-full">
                           {fixResult.diffLines.map((line, idx) => {
                             let rowBg = 'hover:bg-[#1c1b1b]/50';
                             let rowText = 'text-[#e5e2e1]';
@@ -673,11 +673,11 @@ Please analyze this code and provide the bugfix details according to your schema
                             return (
                               <div
                                 key={idx}
-                                className={`${rowBg} ${rowText} px-4 flex items-center`}
-                                style={{ height: '20.4px', lineHeight: '20.4px' }}
+                                className={`${rowBg} ${rowText} px-4 flex items-start py-0.5`}
+                                style={{ minHeight: '20.4px', lineHeight: '20.4px' }}
                               >
                                 <span 
-                                  className={`${borderStyle} font-mono text-[12px] whitespace-pre`}
+                                  className={`${borderStyle} font-mono text-[12px] whitespace-pre-wrap break-all w-full`}
                                   dangerouslySetInnerHTML={{ __html: highlightDiffLine(line.text, line.type) }}
                                 />
                               </div>

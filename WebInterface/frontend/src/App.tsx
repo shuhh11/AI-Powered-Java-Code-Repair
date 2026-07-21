@@ -5,6 +5,7 @@ import HomeView from './components/HomeView';
 import WorkspaceView from './components/WorkspaceView';
 import HistoryView from './components/HistoryView';
 import InteractiveFooter from './components/InteractiveFooter';
+import PasswordScreen from './components/PasswordScreen';
 import { BugFixItem, DiffLine, SystemLog, TerminalLine } from './types';
 
 // Predefined Audit history items representing exact states from user images
@@ -54,6 +55,11 @@ const INITIAL_HISTORY: BugFixItem[] = [
 ];
 
 export default function App() {
+  // Authentication State
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    return sessionStorage.getItem('ngp_auth') === 'true';
+  });
+
   // Navigation & Sidenav settings
   const [activeTab, setActiveTab] = useState<'home' | 'workspace' | 'history'>('home');
   const [collapsed, setCollapsed] = useState(false);
@@ -149,6 +155,17 @@ export default function App() {
     setActiveTab('workspace');
     handleLogSystem("Loaded fresh skeleton template. Ready to verify code.");
   };
+
+  if (!isAuthenticated) {
+    return (
+      <PasswordScreen 
+        onUnlock={() => {
+          sessionStorage.setItem('ngp_auth', 'true');
+          setIsAuthenticated(true);
+        }} 
+      />
+    );
+  }
 
   return (
     <div className="flex flex-col md:flex-row h-screen w-screen overflow-hidden antialiased font-sans bg-[#131313] text-[#e5e2e1]">

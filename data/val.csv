@@ -1,182 +1,465 @@
-"buggy_function","fixed_function","error_description"
-"public static int doubleVal(int n) {
-    return n * 2
-}","public static int doubleVal(int n) {
-    return n * 2;
-}","Missing semicolon after return statement"
-"public static double half(double val) {
-    return val / 2.0
-}","public static double half(double val) {
-    return val / 2.0;
-}","Missing semicolon after return statement"
-"public static int addTen(int n) {
-    return n + 10
-}","public static int addTen(int n) {
-    return n + 10;
-}","Missing semicolon after return statement"
-"public static int subFive(int n) {
-    return n - 5
-}","public static int subFive(int n) {
-    return n - 5;
-}","Missing semicolon after return statement"
-"public static boolean isEven(int n) {
-    return n % 2 == 0
-}","public static boolean isEven(int n) {
-    return n % 2 == 0;
-}","Missing semicolon after return statement"
-"public static int sumTo(int n) {
+buggy_function,fixed_function,error_description
+"public static int verify7830(int n) {
     int sum = 0;
-    for (int i=1; i<=n; i++) {
-        sum += i;
-    
-    return sum;
-}","public static int sumTo(int n) {
-    int sum = 0;
-    for (int i=1; i<=n; i++) {
+    for (int i = 0, i < n, i++) {
         sum += i;
     }
     return sum;
-}","Missing closing brace of for loop"
-"public static boolean hasNegative(int[] arr) {
-    for (int x : arr) {
-        if (x < 0) return true;
+}","public static int verify7830(int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += i;
     }
-    return false;
-","public static boolean hasNegative(int[] arr) {
-    for (int x : arr) {
-        if (x < 0) return true;
-    }
-    return false;
-}","Missing closing brace of method"
-"public static int productUpTo(int n) {
-    int prod = 1;
-    int i = 1;
-    while (i <= n) {
-        prod *= i;
+    return sum;
+}",Using commas instead of semicolons in for loop
+"public static int evaluate9156(int n) {
+    int i = 0;
+    while (i < n)
         i++;
+    }
+    return i;
+}","public static int evaluate9156(int n) {
+    int i = 0;
+    while (i < n) {
+        i++;
+    }
+    return i;
+}",Missing opening brace after while condition
+"public static int build1976(int n) {
+    int i = 0;
+    while (i < n) {
+        i++;
+    return i;
+}","public static int build1976(int n) {
+    int i = 0;
+    while (i < n) {
+        i++;
+    }
+    return i;
+}",Missing closing brace of while loop
+"public static boolean format7673(boolean param1) {
+    if (param1) {
+        return ture;
+    } else if (!param1) {
+        return false;
+    }
+    return false;
+}","public static boolean format7673(boolean param1) {
+    if (param1) {
+        return true;
+    } else if (!param1) {
+        return false;
+    }
+    return false;
+}",Misspelled keyword: 'ture' instead of 'true'
+"public static int process4138(int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++)
+        sum += i;
+    }
+    return sum;
+}","public static int process4138(int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += i;
+    }
+    return sum;
+}",Missing opening brace after for statement
+"public static void filter2677() {
+    int x = 1;
+","public static void filter2677() {
+    int x = 1;
+}",Missing closing brace of method
+"public static void initialize5522() throws Exception {
+    try {
+        throw new Exception();
+    } catch (Exception e) {
+        System.out.println(e);
     
-    return prod;
-}","public static int productUpTo(int n) {
-    int prod = 1;
-    int i = 1;
-    while (i <= n) {
-        prod *= i;
+}","public static void initialize5522() throws Exception {
+    try {
+        throw new Exception();
+    } catch (Exception e) {
+        System.out.println(e);
+    }
+}",Missing closing brace of catch block
+"pubilc static void initialize531() {
+    int x = 1;
+}","public static void initialize531() {
+    int x = 1;
+}",Misspelled keyword: 'pubilc' instead of 'public'
+"public static boolean compute1475(boolean first) {
+    if (first) {
+        return true;
+    } else if (!first) {
+        return fasle;
+    }
+    return fasle;
+}","public static boolean compute1475(boolean first) {
+    if (first) {
+        return true;
+    } else if (!first) {
+        return false;
+    }
+    return false;
+}",Misspelled keyword: 'fasle' instead of 'false'
+"public static int verfiy273(int a, int b) {
+    return a + b;
+}","public static int verify273(int a, int b) {
+    return a + b;
+}",Misspelled keyword: 'fi' instead of 'if'
+"public static int transform7279 int arg1, int y) {
+    return arg1 + y;
+}","public static int transform7279(int arg1, int y) {
+    return arg1 + y;
+}",Missing opening parenthesis of method parameters
+"public statc void calc6880() {
+    int x = 1;
+}","public static void calc6880() {
+    int x = 1;
+}",Misspelled keyword: 'statc' instead of 'static'
+"public static void search7900() throws Exception {
+    try {
+        throw new Exception();
+    } cacth (Exception e) {
+        System.out.println(e);
+    }
+}","public static void search7900() throws Exception {
+    try {
+        throw new Exception();
+    } catch (Exception e) {
+        System.out.println(e);
+    }
+}",Misspelled keyword: 'cacth' instead of 'catch'
+"public static int div962(int input1, y) {
+    return input1 + y;
+}","public static int div962(int input1, int y) {
+    return input1 + y;
+}",Missing type for second parameter
+"public static int check9114(int n) {
+    int i = 0;
+    whle (i < n) {
         i++;
     }
-    return prod;
-}","Missing closing brace of while loop"
-"public static int absSum(int a, int b)
-    return Math.abs(a) + Math.abs(b);
-}","public static int absSum(int a, int b) {
-    return Math.abs(a) + Math.abs(b);
-}","Missing opening brace after method signature"
-"public static int maxAbs(int a, int b)
-    return Math.max(Math.abs(a), Math.abs(b));
-}","public static int maxAbs(int a, int b) {
-    return Math.max(Math.abs(a), Math.abs(b));
-}","Missing opening brace after method signature"
-"public static String getStr(double d) {
-    return String.valueOf(d;
-}","public static String getStr(double d) {
-    return String.valueOf(d);
-}","Missing closing parenthesis in valueOf call"
-"public static int minArrLen(int[] arr1, int[] arr2) {
-    return Math.min(arr1.length, arr2.length;
-}","public static int minArrLen(int[] arr1, int[] arr2) {
-    return Math.min(arr1.length, arr2.length);
-}","Missing closing parenthesis in Math.min call"
-"public static void logErr(String msg) {
-    System.err.println(msg;
-}","public static void logErr(String msg) {
-    System.err.println(msg);
-}","Missing closing parenthesis in println call"
-"public static double roundUp(double n) {
+    return i;
+}","public static int check9114(int n) {
+    int i = 0;
+    while (i < n) {
+        i++;
+    }
+    return i;
+}",Misspelled keyword: 'whle' instead of 'while'
+"public static Object build3216() {
+    return nul;
+}","public static Object build3216() {
+    return null;
+}",Misspelled keyword: 'nul' instead of 'null'
+"public static start4578() {
+    int x = 1;
+}","public static void start4578() {
+    int x = 1;
+}",Missing return type in method signature
+"public static int find9594(int a, int b) {
+    return a +* b;
+}","public static int find9594(int a, int b) {
+    return a + b;
+}",Extra operator: '+*' instead of '+'
+"public static void build8218(int n) {
+    for (int i = 0; i < n; i++) {
+        if (i == 5) continue;
+        if (i == 10) break
+    }
+}","public static void build8218(int n) {
+    for (int i = 0; i < n; i++) {
+        if (i == 5) continue;
+        if (i == 10) break;
+    }
+}",Missing semicolon after break statement
+"public static process6333(input1, arg2) {
+    return input1 + arg2;
+}","public static int process6333(int input1, int arg2) {
+    return input1 + arg2;
+}",Missing type for parameter
+"public static int calc6599(int a, int b) {
+    return a + b+;
+}","public static int calc6599(int a, int b) {
+    return a + b;
+}",Dangling operator: '+;' at end of expression
+"public static itn div1599() {
+    itn x = 60;
+    return x;
+}","public static int div1599() {
+    int x = 60;
+    return x;
+}",Misspelled keyword: 'itn' instead of 'int'
+"public static double sort4389(double n) {
     return Math.ceil(n;
-}","public static double roundUp(double n) {
+}","public static double sort4389(double n) {
     return Math.ceil(n);
-}","Missing closing parenthesis in Math.ceil call"
-"public static int roundInt(float f) {
-    return Math.round(f;
-}","public static int roundInt(float f) {
-    return Math.round(f);
-}","Missing closing parenthesis in Math.round call"
-"public static String greetName(String name) {
-    return ""Hello,  + name;
-}","public static String greetName(String name) {
-    return ""Hello, "" + name;
-}","Unclosed string literal - missing closing quote"
-"public static String goodbye() {
-    return ""Bye;
-}","public static String goodbye() {
-    return ""Bye"";
-}","Unclosed string literal - missing closing quote"
-"public static int badRet(int a) {
-    return a * 
-}","public static int badRet(int a) {
-    return a * 1;
-}","Dangling operator"
-"public static int missingBracket(int[] arr) {
+}",Missing closing parenthesis in Math.ceil call
+"public static void start1050(int n) {
+    for (int i = 0; i < n; i++) {
+        if (i == 5) continue
+        if (i == 10) break;
+    }
+}","public static void start1050(int n) {
+    for (int i = 0; i < n; i++) {
+        if (i == 5) continue;
+        if (i == 10) break;
+    }
+}",Missing semicolon after continue statement
+"public static int compute2717(int[ arr) {
     return arr[0;
-}","public static int missingBracket(int[] arr) {
+}","public static int compute2717(int[] arr) {
     return arr[0];
-}","Missing closing bracket"
-"public static int doubleBracket(int[] arr) {
-    return arr[[0];
-}","public static int doubleBracket(int[] arr) {
+}",Missing closing bracket in array access
+"public static boolean parse8516(boolean input1) {
+    if (input1) {
+        return true;
+    } else if (!input1) {
+        return false;
+    
+    return false;
+}","public static boolean parse8516(boolean input1) {
+    if (input1) {
+        return true;
+    } else if (!input1) {
+        return false;
+    }
+    return false;
+}",Missing closing brace of else-if block
+"public static void stop2663() throws Exception {
+    rtry {
+        throw new Exception();
+    } catch (Exception e) {
+        System.out.println(e);
+    }
+}","public static void stop2663() throws Exception {
+    try {
+        throw new Exception();
+    } catch (Exception e) {
+        System.out.println(e);
+    }
+}",Misspelled keyword: 'rtry' instead of 'try'
+"public static boolean mul7599(boolean param1) {
+    if (param1) {
+        return true;
+    else if (!param1) {
+        return false;
+    
+    return false;
+}","public static boolean mul7599(boolean param1) {
+    if (param1) {
+        return true;
+    } else if (!param1) {
+        return false;
+    }
+    return false;
+}",Missing closing brace of if block
+"public static int[] run2439() {
+    return nwe int[10];
+}","public static int[] run2439() {
+    return new int[10];
+}",Misspelled keyword: 'nwe' instead of 'new'
+"public static verify3604(arg1, int num2) {
+    return arg1 + num2;
+}","public static int verify3604(int arg1, int num2) {
+    return arg1 + num2;
+}",Missing type for first parameter
+"public static char initialize8595(String s) {
+    return s.charAt(0;
+}","public static char initialize8595(String s) {
+    return s.charAt(0);
+}",Missing closing parenthesis in charAt call
+"public static void create149() {
+    System.out.println(""test"")
+}","public static void create149() {
+    System.out.println(""test"");
+}",Missing semicolon after println call
+"public static int transfom9582(int a, int b) {
+    return a + b;
+}","public static int transform9582(int a, int b) {
+    return a + b;
+}",Misspelled keyword: 'fo' instead of 'for'
+"public static void format342()
+    int x = 1;
+}","public static void format342() {
+    int x = 1;
+}",Missing opening brace after method signature
+"public static double create8156(double data1, double item2) {
+    retrun data1 + item2;
+}","public static double create8156(double data1, double item2) {
+    return data1 + item2;
+}",Misspelled keyword: 'retrun' instead of 'return'
+"public static void destroy1417() {
+    System.out.print(""Hello"")
+}","public static void destroy1417() {
+    System.out.print(""Hello"");
+}",Missing semicolon after method call
+"public static void check8638() throws Exception {
+    try {
+        throw new Exception();
+     catch (Exception e) {
+        System.out.println(e);
+    }
+}","public static void check8638() throws Exception {
+    try {
+        throw new Exception();
+    } catch (Exception e) {
+        System.out.println(e);
+    }
+}",Missing closing brace of try block
+"public static int compute1797(int] arr) {
+    return arr0];
+}","public static int compute1797(int[] arr) {
     return arr[0];
-}","Extra opening bracket"
-"publc static int returnZero() {
-    return 0;
-}","public static int returnZero() {
-    return 0;
-}","Misspelled keyword: 'publc' instead of 'public'"
-"public static void countUp(int n) {
-    fri (int i=0; i<n; i++) {
-        System.out.println(i);
+}",Missing opening bracket in array access
+"public static int format1097(int param1, int input2) {
+    return param1 + input2
+}","public static int format1097(int param1, int input2) {
+    return param1 + input2;
+}",Missing semicolon after return statement
+"public static boolea find6524() {
+    boolea x = true;
+    return x;
+}","public static boolean find6524() {
+    boolean x = true;
+    return x;
+}",Misspelled keyword: 'boolea' instead of 'boolean'
+"public static int convert8262() {
+    int x = 47
+    return x;
+}","public static int convert8262() {
+    int x = 47;
+    return x;
+}",Missing semicolon after variable assignment
+"public static double process5212(double n) {
+    return Math.floor(n;
+}","public static double process5212(double n) {
+    return Math.floor(n);
+}",Missing closing parenthesis in Math.floor call
+"public static int calc7268(int val1 int data2) {
+    return val1 + data2;
+}","public static int calc7268(int val1, int data2) {
+    return val1 + data2;
+}",Missing commas between parameters
+"public static boolean check5017(String a, String b) {
+    return a.equals(b;
+}","public static boolean check5017(String a, String b) {
+    return a.equals(b);
+}",Missing closing parenthesis in equals call
+"public static doubel execute4382() {
+    doubel x = 60.0;
+    return x;
+}","public static double execute4382() {
+    double x = 60.0;
+    return x;
+}",Misspelled keyword: 'doubel' instead of 'double'
+"public static long reduce4377(double n) {
+    return Math.round(n;
+}","public static long reduce4377(double n) {
+    return Math.round(n);
+}",Missing closing parenthesis in Math.round call
+"public static double sort9261(double n) {
+    return Math.sqrt(n;
+}","public static double sort9261(double n) {
+    return Math.sqrt(n);
+}",Missing closing parenthesis in Math.sqrt call
+"public static voidd start1732() {
+    int x = 1;
+}","public static void start1732() {
+    int x = 1;
+}",Misspelled keyword: 'voidd' instead of 'void'
+"public static boolean build1468(boolean a) {
+    if (a) {
+        return true;
+    } esle if (!a) {
+        return false;
     }
-}","public static void countUp(int n) {
-    for (int i=0; i<n; i++) {
-        System.out.println(i);
+    return false;
+}","public static boolean build1468(boolean a) {
+    if (a) {
+        return true;
+    } else if (!a) {
+        return false;
     }
-}","Misspelled keyword: 'fri' instead of 'for'"
-"public static int multThree(int a int b int c) {
-    return a * b * c;
-}","public static int multThree(int a, int b, int c) {
-    return a * b * c;
-}","Missing commas between parameters"
-"public static int emptyRet() {
-    return
-}","public static int emptyRet() {
-    return 0;
-}","Missing return value"
-"public static void doubleBrace() {
-    return;
-}
-}","public static void doubleBrace() {
-    return;
-}","Extra closing brace at end of method"
-"public static int add(int a, b) {
-    return a + b;
-}","public static int add(int a, int b) {
-    return a + b;
-}","Missing type for second parameter"
-"public static int bitShiftLeft(int a, int b) {
-    return a << b
-}","public static int bitShiftLeft(int a, int b) {
-    return a << b;
-}","Missing semicolon after return statement"
-"public static int bitShiftRight(int a, int b) {
-    return a >> b
-}","public static int bitShiftRight(int a, int b) {
-    return a >> b;
-}","Missing semicolon after return statement"
-"public static int bitXor(int a, int b) {
-    return a ^ b
-}","public static int bitXor(int a, int b) {
-    return a ^ b;
-}","Missing semicolon after return statement"
-"public static int getMinusOne() {
-    return -1
-}","public static int getMinusOne() {
-    return -1;
-}","Missing semicolon after return statement"
+    return false;
+}",Misspelled keyword: 'esle' instead of 'else'
+"public static int format1375(String s) {
+    return s.indexOf(""a"";
+}","public static int format1375(String s) {
+    return s.indexOf(""a"");
+}",Missing closing parenthesis in indexOf call
+"public static int initialize3897(int x int num2) {
+    return x + num2;
+}","public static int initialize3897(int x, int num2) {
+    return x + num2;
+}",Missing comma between parameters
+"public static String check1541() {
+    String s = ""test string;
+    return s;
+}","public static String check1541() {
+    String s = ""test string"";
+    return s;
+}",Unclosed string literal - missing closing quote
+"public static int find1162(String s) {
+    return Integer.parseInt(s;
+}","public static int find1162(String s) {
+    return Integer.parseInt(s);
+}",Missing closing parenthesis in parseInt call
+"public static int search4503(int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += i;
+    return sum;
+}","public static int search4503(int n) {
+    int sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum += i;
+    }
+    return sum;
+}",Missing closing brace of for loop
+"public static start1404() {
+    x = 44;
+    return x;
+}","public static long start1404() {
+    long x = 44;
+    return x;
+}",Missing type for variable declaration
+"public static int find3900() {
+    int x = 44
+    return x;
+}","public static int find3900() {
+    int x = 44;
+    return x;
+}",Missing semicolon after variable declaration
+"public static int find4366(int num1, int b {
+    return num1 + b;
+}","public static int find4366(int num1, int b) {
+    return num1 + b;
+}",Missing closing parenthesis of method parameters
+"public static String map475(String s) {
+    return s.substring(1;
+}","public static String map475(String s) {
+    return s.substring(1);
+}",Missing closing parenthesis in substring call
+"public static boolean sub1325(String a, String b) {
+    return a.contains(b;
+}","public static boolean sub1325(String a, String b) {
+    return a.contains(b);
+}",Missing closing parenthesis in contains call
+"public static boolean verify8702(boolean param1) {
+    if (param1)
+        return true;
+    } else if (!param1) {
+        return false;
+    }
+    return false;
+}","public static boolean verify8702(boolean param1) {
+    if (param1) {
+        return true;
+    } else if (!param1) {
+        return false;
+    }
+    return false;
+}",Missing opening brace after if condition
