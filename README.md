@@ -24,7 +24,7 @@ To allow the Web Interface to talk to the Google Colab backend across the intern
 
 You need to add your Ngrok and HuggingFace tokens to Google Colab securely so the code can read them without exposing them to the public.
 
-1. Move the Deployment_GoogleColab.ipynb into a Google Colab instance.
+1. Move the Deployment_GoogleColab.ipynb into a Google Drive folder, as well as the gemma-3-1b-lora-final folder.
 2. On the left sidebar of Google Colab, click the **key icon** to open the "Secrets" panel.
 3. Click "Add new secret".
 4. In the **"Name"** field, type exactly: NGROK_TOKEN
@@ -45,6 +45,8 @@ If you have a sufficiently powerful GPU (>=16GB VRAM) and CUDA properly installe
 4. In the first cell, paste your `NGROK_TOKEN` and `HF_TOKEN` directly into the code (or create a `.env` file in the same directory).
 5. Ensure the `model_dir` points to the `gemma-3-1b-lora-final` folder located in the root of this repository.
 6. Run the cells sequentially to start the FastAPI server and Ngrok tunnel locally.
+
+**NOTE:** Due to not having a powerful enough GPU to run the file, this method was not actually tested. It is included here for completeness. In theory, it should work exactly the same as the Google Colab alternative, except instead of loading the model from Google Drive, it loads the model from the root of the repository.
 
 ## 4. STARTING THE BACKEND SERVER
 
