@@ -11,12 +11,12 @@
 To allow the Web Interface to talk to the Google Colab backend across the internet, you need a free **Ngrok** account. Furthermore, to download the Gemma base model weights in Colab, you need a **HuggingFace** account.
 
 **Ngrok Setup:**
-1. Go to ngrok.com and sign up for a free account.
+1. Go to https://ngrok.com and sign up for a free account.
 2. Once logged in, open the left sidebar menu and click on "Your Authtoken" under the "Getting Started" section.
 3. Copy the long token string displayed on that page and save it for later use.
 
 **HuggingFace Setup:**
-1. Go to huggingface.co and create a free account or log in.
+1. Go to https://huggingface.co and create a free account or log in.
 2. Go to your Account Settings -> Access Tokens (or click https://huggingface.co/settings/tokens).
 3. Create a new token (with "Read" access on your repos and public gated repos you can access) and save the generated token string for later use.
 
@@ -24,7 +24,7 @@ To allow the Web Interface to talk to the Google Colab backend across the intern
 
 You need to add your Ngrok and HuggingFace tokens to Google Colab securely so the code can read them without exposing them to the public.
 
-1. Open the shared Google Colab notebook named **"Deployment.ipynb"** located in your Google Drive folder (here: Deployment_GoogleColab.ipynb).
+1. Move the Deployment_GoogleColab.ipynb into a Google Colab instance.
 2. On the left sidebar of Google Colab, click the **key icon** to open the "Secrets" panel.
 3. Click "Add new secret".
 4. In the **"Name"** field, type exactly: NGROK_TOKEN
