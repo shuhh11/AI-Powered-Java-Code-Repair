@@ -40,9 +40,9 @@ You need to add your Ngrok and HuggingFace tokens to Google Colab securely so th
 If you have a sufficiently powerful GPU (>=16GB VRAM) and CUDA properly installed, you can run the backend locally instead of using Google Colab. 
 
 1. Navigate to the `python_notebooks` folder in this repository.
-2. Install the necessary dependencies by running: `pip install -r requirements.txt`
+2. Create and activate a new Python virtual environment, then install the necessary dependencies by running: `pip install -r requirements.txt`
 3. Open the `Deployment_Local.ipynb` notebook.
-4. In the first cell, paste your `NGROK_TOKEN` and `HF_TOKEN` directly into the code (or create a `.env` file in the same directory).
+4. In the first cell, paste your `NGROK_TOKEN` and `HF_TOKEN` directly into the code.
 5. Ensure the `model_dir` points to the `gemma-3-1b-lora-final` folder located in the root of this repository.
 6. Run the cells sequentially to start the FastAPI server and Ngrok tunnel locally.
 
