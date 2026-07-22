@@ -61,7 +61,7 @@ export default function InteractiveFooter({
           type = 'success';
           break;
         case 'models':
-          outputText = `Active Models:\n  - ft-bugpatch-llama3-8b (Llama 3 8B, Default)\n  - ft-bugpatch-deepseek-7b (DeepSeek Coder 7B)\n  - ft-bugpatch-mistral-7b (Mistral 7B)\n  - custom-local-model (Custom Local Model)`;
+          outputText = `Active Models:\n  - Gemma-3-1b-lora (Gemma 3 1B LoRA, Default)\n  - ft-bugpatch-llama3-8b (Llama 3 8B)\n  - ft-bugpatch-deepseek-7b (DeepSeek Coder 7B)\n  - ft-bugpatch-mistral-7b (Mistral 7B)\n  - custom-local-model (Custom Local Model)`;
           break;
         case 'clear':
           onClearTerminal();

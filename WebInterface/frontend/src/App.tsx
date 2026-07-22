@@ -14,42 +14,38 @@ const INITIAL_HISTORY: BugFixItem[] = [
     id: "example-fix-1",
     status: "success",
     targetFile: "MathUtils.java",
-    engine: "ft-bugpatch-llama3-8b",
+    engine: "Gemma-3-1b-lora",
     timestamp: new Date().toISOString(),
-    originalCode: `public int findMax(int[] arr) {
-    int max = 0; // BUG: If all elements are negative, 0 is wrong
-    for (int i = 0; i < arr.length; i++) {
-        if (arr[i] > max) {
-            max = arr[i];
-        }
+    originalCode: `public int factorial(int n) {
+    if (n < 0) {
+        throw new IllegalArgumentException("Factorial is not defined for negative numbers");
     }
-    return max;
+    if (n == 0 || n == 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
 }`,
-    fixedCode: `public int findMax(int[] arr) {
-    if (arr == null || arr.length == 0) throw new IllegalArgumentException("Array must not be empty");
-    int max = arr[0];
-    for (int i = 1; i < arr.length; i++) {
-        if (arr[i] > max) {
-            max = arr[i];
-        }
+    fixedCode: `public int factorial(int n) {
+    if (n < 0) {
+        throw new IllegalArgumentException("Factorial is not defined for negative numbers");
     }
-    return max;
+    if (n == 0 || n == 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
 }`,
     diffLines: [
-      { type: "normal", text: "  public int findMax(int[] arr) {" },
-      { type: "removed", text: "-     int max = 0; // BUG: If all elements are negative, 0 is wrong" },
-      { type: "added", text: "+     if (arr == null || arr.length == 0) throw new IllegalArgumentException(\"Array must not be empty\");" },
-      { type: "added", text: "+     int max = arr[0];" },
-      { type: "removed", text: "-     for (int i = 0; i < arr.length; i++) {" },
-      { type: "added", text: "+     for (int i = 1; i < arr.length; i++) {" },
-      { type: "normal", text: "          if (arr[i] > max) {" },
-      { type: "normal", text: "              max = arr[i];" },
-      { type: "normal", text: "          }" },
+      { type: "normal", text: "  public int factorial(int n) {" },
+      { type: "normal", text: "      if (n < 0) {" },
+      { type: "normal", text: "          throw new IllegalArgumentException(\"Factorial is not defined for negative numbers\");" },
       { type: "normal", text: "      }" },
-      { type: "normal", text: "      return max;" },
+      { type: "normal", text: "      if (n == 0 || n == 1) {" },
+      { type: "normal", text: "          return 1;" },
+      { type: "normal", text: "      }" },
+      { type: "normal", text: "      return n * factorial(n - 1);" },
       { type: "normal", text: "  }" }
     ],
-    explanation: "The original code incorrectly initialized 'max' to 0, which fails if the array only contains negative numbers. The fix initializes 'max' to the first element and starts the loop from index 1. An empty array check was also added.",
+    explanation: "No logical bugs found, structural verification checks passed.",
     language: "java"
   }
 ];

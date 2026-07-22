@@ -12,14 +12,14 @@ interface WorkspaceViewProps {
   initialDiffs?: DiffLine[];
 }
 
-const DEFAULT_JAVA_CODE = `public int findMax(int[] arr) {
-    int max = 0; // BUG: If all elements are negative, 0 is wrong
-    for (int i = 0; i < arr.length; i++) {
-        if (arr[i] > max) {
-            max = arr[i];
-        }
+const DEFAULT_JAVA_CODE = `public int factorial(int n) {
+    if (n < 0) {
+        throw new IllegalArgumentException("Factorial is not defined for negative numbers");
     }
-    return max;
+    if (n == 0 || n == 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
 }`;
 
 // Beautiful Java Syntax Highlighter
@@ -78,20 +78,25 @@ function highlightJavaCode(codeText: string): string {
     html = html.replace(`___COMMENT_placeholder_${index}___`, commentHtml);
   });
 
+  html = html.replace(/\uE000/g, '<span class="bg-[#93000a]/60 text-[#ffb4ab] line-through decoration-[#ffb4ab]/60 px-0.5 rounded-sm">');
+  html = html.replace(/\uE001/g, '</span>');
+  html = html.replace(/\uE002/g, '<span class="bg-[#004164] text-[#91cdff] px-0.5 rounded-sm font-bold">');
+  html = html.replace(/\uE003/g, '</span>');
+
   return html;
 }
 
 // Highlight Diff Line helper
-function highlightDiffLine(lineText: string, type: 'added' | 'removed' | 'normal'): string {
+function highlightDiffLine(lineText: string, type: string): string {
   if (!lineText) return "";
 
   let prefix = "  ";
   let codePart = lineText;
 
-  if (lineText.startsWith("+ ") || lineText.startsWith("- ") || lineText.startsWith("  ")) {
+  if (lineText.startsWith("+ ") || lineText.startsWith("- ") || lineText.startsWith("~ ") || lineText.startsWith("  ")) {
     prefix = lineText.substring(0, 2);
     codePart = lineText.substring(2);
-  } else if (lineText.startsWith("+") || lineText.startsWith("-")) {
+  } else if (lineText.startsWith("+") || lineText.startsWith("-") || lineText.startsWith("~")) {
     prefix = lineText.substring(0, 1) + " ";
     codePart = lineText.substring(1);
   }
@@ -103,6 +108,8 @@ function highlightDiffLine(lineText: string, type: 'added' | 'removed' | 'normal
     prefixHtml = `<span class="text-[#33b1ff] font-bold select-none">+ </span>`;
   } else if (type === 'removed' || prefix.startsWith("-")) {
     prefixHtml = `<span class="text-[#ffb4ab] font-bold select-none">- </span>`;
+  } else if (type === 'modified' || prefix.startsWith("~")) {
+    prefixHtml = `<span class="text-[#88929c] font-bold select-none">~ </span>`;
   } else {
     prefixHtml = `<span class="opacity-0 select-none">  </span>`;
   }
@@ -129,7 +136,7 @@ const validateIsSingleJavaFunction = (codeText: string): { isValid: boolean; rea
 
 
 
-  // Check matching curly brackets
+  // Check matching curly brackets (Validation removed to allow model to fix syntax errors like missing/extra braces)
   let braceCount = 0;
   let hasOpened = false;
   for (let i = 0; i < trimmed.length; i++) {
@@ -142,13 +149,8 @@ const validateIsSingleJavaFunction = (codeText: string): { isValid: boolean; rea
     }
   }
 
-  if (hasOpened && braceCount !== 0) {
-    if (braceCount > 0) {
-      return { isValid: false, reason: "Warning: Mismatched block brackets. You have unclosed opening braces '{' in your function definition." };
-    } else {
-      return { isValid: false, reason: "Warning: Mismatched block brackets. You have extra closing braces '}' in your function definition." };
-    }
-  }
+  // Allow the model to run even if there are mismatched block brackets!
+  // if (hasOpened && braceCount !== 0) { ... }
 
   return { isValid: true };
 };
@@ -172,6 +174,89 @@ function parseJSONContent(text: string) {
   }
 }
 
+function computeInlineDiff(oldLine: string, newLine: string): string {
+  let start = 0;
+  while (start < oldLine.length && start < newLine.length && oldLine[start] === newLine[start]) {
+    start++;
+  }
+  let endOld = oldLine.length - 1;
+  let endNew = newLine.length - 1;
+  while (endOld >= start && endNew >= start && oldLine[endOld] === newLine[endNew]) {
+    endOld--;
+    endNew--;
+  }
+  const prefix = oldLine.substring(0, start);
+  const suffix = oldLine.substring(endOld + 1);
+  const delText = oldLine.substring(start, endOld + 1);
+  const insText = newLine.substring(start, endNew + 1);
+  
+  let res = prefix;
+  if (delText) res += '\uE000' + delText + '\uE001';
+  if (insText) res += '\uE002' + insText + '\uE003';
+  res += suffix;
+  return res;
+}
+
+// Simple LCS-based Line Diff Generator
+function computeLineDiff(oldText: string, newText: string): DiffLine[] {
+  const oldLines = oldText.split('\n');
+  const newLines = newText.split('\n');
+  
+  const dp: number[][] = Array(oldLines.length + 1).fill(0).map(() => Array(newLines.length + 1).fill(0));
+  
+  for (let i = 1; i <= oldLines.length; i++) {
+    for (let j = 1; j <= newLines.length; j++) {
+      if (oldLines[i - 1] === newLines[j - 1]) {
+        dp[i][j] = dp[i - 1][j - 1] + 1;
+      } else {
+        dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+      }
+    }
+  }
+  
+  const tempDiffs: DiffLine[] = [];
+  let i = oldLines.length;
+  let j = newLines.length;
+  
+  while (i > 0 && j > 0) {
+    if (oldLines[i - 1] === newLines[j - 1]) {
+      tempDiffs.push({ type: 'normal', text: '  ' + oldLines[i - 1] });
+      i--;
+      j--;
+    } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+      tempDiffs.push({ type: 'removed', text: '- ' + oldLines[i - 1] });
+      i--;
+    } else {
+      tempDiffs.push({ type: 'added', text: '+ ' + newLines[j - 1] });
+      j--;
+    }
+  }
+  while (i > 0) {
+    tempDiffs.push({ type: 'removed', text: '- ' + oldLines[i - 1] });
+    i--;
+  }
+  while (j > 0) {
+    tempDiffs.push({ type: 'added', text: '+ ' + newLines[j - 1] });
+    j--;
+  }
+  
+  const reversed = tempDiffs.reverse();
+  const finalDiffs: DiffLine[] = [];
+  
+  for (let k = 0; k < reversed.length; k++) {
+    if (k < reversed.length - 1 && reversed[k].type === 'removed' && reversed[k+1].type === 'added') {
+      const removedText = reversed[k].text.substring(2);
+      const addedText = reversed[k+1].text.substring(2);
+      const inlineText = computeInlineDiff(removedText, addedText);
+      finalDiffs.push({ type: 'modified' as any, text: '~ ' + inlineText });
+      k++;
+    } else {
+      finalDiffs.push(reversed[k]);
+    }
+  }
+  return finalDiffs;
+}
+
 export default function WorkspaceView({
   onAddFixToHistory,
   onLogSystem,
@@ -184,7 +269,7 @@ export default function WorkspaceView({
   // Config States (Internally static to Java as mandated)
   const [code, setCode] = useState(DEFAULT_JAVA_CODE);
   const [model, setModel] = useState("custom-local-model");
-  const [apiUrl, setApiUrl] = useState(import.meta.env.VITE_MODEL_API_URL || "http://localhost:11434/v1");
+  const [apiUrl, setApiUrl] = useState(import.meta.env.VITE_MODEL_API_URL || "https://bunion-purebred-pants.ngrok-free.dev/v1");
 
   // REFS for sync scrolling and syntax highlighting editor
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -343,7 +428,10 @@ Please analyze this code and provide the bugfix details according to your schema
 
       if (!response.ok) {
         const errorText = await response.text();
-        throw new Error(`Model API error (${response.status}) at ${urlToFetch}: ${errorText.substring(0, 100)}...`);
+        if (errorText.includes("Ngrok") || errorText.includes("<!DOCTYPE html>")) {
+          throw new Error("Neural Link Severed: The BugPatch AI Engine is currently offline or unreachable. Please wake up your Colab instance and verify the Ngrok tunnel.");
+        }
+        throw new Error(`API Disconnected (${response.status}): Could not communicate with the model server.`);
       }
 
       let responseText = "";
@@ -361,14 +449,7 @@ Please analyze this code and provide the bugfix details according to your schema
       
       let computedDiffs = data.diffLines || [];
       if (computedDiffs.length === 0 || (computedDiffs.length === 1 && computedDiffs[0].text.includes("Successfully processed"))) {
-        computedDiffs = [];
-        const oldLines = code.split('\n');
-        const newLines = (data.fixedCode || code).split('\n');
-        
-        // Simple fallback diff: show old code as removed, new code as added
-        oldLines.forEach(line => computedDiffs.push({ type: 'removed', text: line }));
-        computedDiffs.push({ type: 'normal', text: '' }); // empty separator
-        newLines.forEach(line => computedDiffs.push({ type: 'added', text: line }));
+        computedDiffs = computeLineDiff(code.trimEnd(), (data.fixedCode || code).trimEnd());
       }
 
       // Update state
@@ -469,6 +550,7 @@ Please analyze this code and provide the bugfix details according to your schema
               className="bg-[#201f1f] text-[#bec7d3] text-xs font-mono py-1 px-2 border border-[#3f4851] rounded cursor-pointer hover:text-[#e5e2e1] focus:outline-none"
             >
               <option value="custom-local-model">custom-local-model</option>
+              <option value="Gemma-3-1b-lora">Gemma-3-1b-lora (Default)</option>
               <option value="ft-bugpatch-llama3-8b">ft-bugpatch-llama3-8b</option>
               <option value="ft-bugpatch-deepseek-7b">ft-bugpatch-deepseek-7b</option>
               <option value="ft-bugpatch-mistral-7b">ft-bugpatch-mistral-7b</option>
@@ -654,36 +736,48 @@ Please analyze this code and provide the bugfix details according to your schema
                       }}
                     >
                       {fixResult.diffLines && fixResult.diffLines.length > 0 ? (
-                        <div className="w-full">
-                          {fixResult.diffLines.map((line, idx) => {
-                            let rowBg = 'hover:bg-[#1c1b1b]/50';
-                            let rowText = 'text-[#e5e2e1]';
-                            let borderStyle = 'pl-2 border-l-2 border-transparent';
-                            
-                            if (line.type === 'removed') {
-                              rowBg = 'bg-[#93000a]/15 hover:bg-[#93000a]/20';
-                              rowText = 'text-[#ffb4ab]';
-                              borderStyle = 'border-l-2 border-[#ffb4ab] pl-2';
-                            } else if (line.type === 'added') {
-                              rowBg = 'bg-[#004164]/25 hover:bg-[#004164]/35';
-                              rowText = 'text-[#91cdff]';
-                              borderStyle = 'border-l-2 border-[#33b1ff] pl-2';
-                            }
-                            
-                            return (
-                              <div
-                                key={idx}
-                                className={`${rowBg} ${rowText} px-4 flex items-start py-0.5`}
-                                style={{ minHeight: '20.4px', lineHeight: '20.4px' }}
-                              >
-                                <span 
-                                  className={`${borderStyle} font-mono text-[12px] whitespace-pre-wrap break-all w-full`}
-                                  dangerouslySetInnerHTML={{ __html: highlightDiffLine(line.text, line.type) }}
-                                />
-                              </div>
-                            );
-                          })}
-                        </div>
+                        !fixResult.diffLines.some(line => line.type === 'added' || line.type === 'removed') ? (
+                          <div className="flex flex-col items-center justify-center py-16 text-[#bec7d3] h-full">
+                            <Check size={40} className="text-[#3ffb5a] mb-4 opacity-80" />
+                            <div className="font-sans font-bold text-lg text-[#e5e2e1] mb-2 tracking-wide">Code Looks Perfect</div>
+                            <div className="text-sm font-mono opacity-80">The AI model analyzed your code and found no necessary changes.</div>
+                          </div>
+                        ) : (
+                          <div className="w-full">
+                            {fixResult.diffLines.map((line, idx) => {
+                              let rowBg = 'hover:bg-[#1c1b1b]/50';
+                              let rowText = 'text-[#e5e2e1]';
+                              let borderStyle = 'pl-2 border-l-2 border-transparent';
+                              
+                              if (line.type === 'removed') {
+                                rowBg = 'bg-[#93000a]/15 hover:bg-[#93000a]/20';
+                                rowText = 'text-[#ffb4ab]';
+                                borderStyle = 'border-l-2 border-[#ffb4ab] pl-2';
+                              } else if (line.type === 'added') {
+                                rowBg = 'bg-[#004164]/25 hover:bg-[#004164]/35';
+                                rowText = 'text-[#91cdff]';
+                                borderStyle = 'border-l-2 border-[#33b1ff] pl-2';
+                              } else if ((line as any).type === 'modified') {
+                                rowBg = 'bg-[#3f4851]/15 hover:bg-[#3f4851]/25';
+                                rowText = 'text-[#e5e2e1]';
+                                borderStyle = 'border-l-2 border-[#88929c] pl-2';
+                              }
+                              
+                              return (
+                                <div
+                                  key={idx}
+                                  className={`${rowBg} ${rowText} px-4 flex items-start py-0.5`}
+                                  style={{ minHeight: '20.4px', lineHeight: '20.4px' }}
+                                >
+                                  <span 
+                                    className={`${borderStyle} font-mono text-[12px] whitespace-pre-wrap break-all w-full`}
+                                    dangerouslySetInnerHTML={{ __html: highlightDiffLine(line.text, line.type) }}
+                                  />
+                                </div>
+                              );
+                            })}
+                          </div>
+                        )
                       ) : (
                         <div className="text-[#bec7d3] italic text-center py-6">
                           Formatting changes and insertions applied. Accepts to see final changes.

@@ -9,8 +9,10 @@ app.use(express.json());
 
 const PORT = 3000;
 
-// The model API connection logic has been migrated to the frontend (WorkspaceView.tsx)
-// to bypass Vercel serverless limitations on Vite projects without an api/ directory.
+import proxyHandler from "./api/proxy.ts";
+
+// Mount the API proxy for local development to simulate Vercel serverless functions
+app.post('/api/proxy', proxyHandler);
 
 // Configure static assets serving & Vite middleware
 async function setupVite() {
