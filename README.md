@@ -1,93 +1,77 @@
-# ortayli
+# FULL DEPLOYMENT TUTORIAL: HOW TO RUN AND USE THE LLM-BASED BUGFIX WEB INTERFACE
 
+## 1. FINDING THE REPOSITORIES
 
+- **GitHub Repository**: The source code for the Web Interface is stored securely on GitHub. You would find it at: https://github.com/nicolaskiszkurno/ortayli (private repo).
+- **GitLab Repository**: The source code for the Web Interface is also stored on GitLab. You can find it at: https://gitlab.lrz.de/bpc-ss26/ortayli.git
+- **Vercel Deployment**: The live frontend website is hosted on Vercel. Vercel automatically watches the GitHub repository and updates the live site whenever new code is pushed.
 
-## Getting started
+## 2. SETTING UP NGROK & HUGGINGFACE
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+To allow the Web Interface to talk to the Google Colab backend across the internet, you need a free **Ngrok** account. Furthermore, to download the Gemma base model weights in Colab, you need a **HuggingFace** account.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+**Ngrok Setup:**
+1. Go to ngrok.com and sign up for a free account.
+2. Once logged in, open the left sidebar menu and click on "Your Authtoken" under the "Getting Started" section.
+3. Copy the long token string displayed on that page and save it for later use.
 
-## Add your files
+**HuggingFace Setup:**
+1. Go to huggingface.co and create a free account or log in.
+2. Go to your Account Settings -> Access Tokens (or click https://huggingface.co/settings/tokens).
+3. Create a new token (with "Read" access on your repos and public gated repos you can access) and save the generated token string for later use.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 3.1. CONFIGURING GOOGLE COLAB SECRETS
 
-```
-cd existing_repo
-git remote add origin https://gitlab.lrz.de/bpc-ss26/ortayli.git
-git branch -M main
-git push -uf origin main
-```
+You need to add your Ngrok and HuggingFace tokens to Google Colab securely so the code can read them without exposing them to the public.
 
-## Integrate with your tools
+1. Open the shared Google Colab notebook named **"Deployment.ipynb"** located in your Google Drive folder (here: Deployment_GoogleColab.ipynb).
+2. On the left sidebar of Google Colab, click the **key icon** to open the "Secrets" panel.
+3. Click "Add new secret".
+4. In the **"Name"** field, type exactly: NGROK_TOKEN
+5. In the **"Value"** field, paste your Ngrok token exactly as you copied it. Do not wrap it in quotation marks.
+6. Click "Add new secret" again to create a second secret.
+7. In the **"Name"** field, type exactly: HF_TOKEN
+8. In the **"Value"** field, paste your HuggingFace token exactly as you copied it. Do not wrap it in quotation marks.
 
-* [Set up project integrations](https://gitlab.lrz.de/bpc-ss26/ortayli/-/settings/integrations)
+**CRITICAL STEP:** Make sure to toggle the **"Notebook access"** switch to **ON** next to both of your secrets. If this is off, the server will crash because it won't be able to authenticate.
 
-## Collaborate with your team
+## 3.2. ALTERNATIVE: RUNNING THE BACKEND LOCALLY
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+If you have a sufficiently powerful GPU (>=16GB VRAM) and CUDA properly installed, you can run the backend locally instead of using Google Colab. 
 
-## Test and Deploy
+1. Navigate to the `python_notebooks` folder in this repository.
+2. Install the necessary dependencies by running: `pip install -r requirements.txt`
+3. Open the `Deployment_Local.ipynb` notebook.
+4. In the first cell, paste your `NGROK_TOKEN` and `HF_TOKEN` directly into the code (or create a `.env` file in the same directory).
+5. Ensure the `model_dir` points to the `gemma-3-1b-lora-final` folder located in the root of this repository.
+6. Run the cells sequentially to start the FastAPI server and Ngrok tunnel locally.
 
-Use the built-in continuous integration in GitLab.
+## 4. STARTING THE BACKEND SERVER
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+You need to run the specific cells in the Colab notebook to load the LLM and start the internet tunnel.
 
-***
+1. Run the initial setup cells to mount your Google Drive and install the required libraries (currently the first and third cells).
+2. Run the authentication cell (currently cell 2) to log into HuggingFace and load the Ngrok token.
+3. Run the cell that loads the trained machine learning model (gemma-3-1b-lora-final) and tokenizer into memory.
+4. Finally, run the FastAPI server cell at the bottom. This cell pulls your NGROK_TOKEN and starts the server.
+5. Look at the text output directly underneath the FastAPI server cell. It will print a line that says `SET VERCEL ENVIRONMENT VARIABLE TO: MODEL_API_URL = ...` followed by an Ngrok link. Copy this URL.
 
-# Editing this README
+**IMPORTANT:** When you finish using the deployment, **INTERRUPT** the Colab cell running the server, otherwise it will consume all of the free compute usage from Google!
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## 5. ACCESSING THE WEB INTERFACE
 
-## Suggestions for a good README
+Now that the backend is running, you can open the frontend UI.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+1. Go to your Vercel project URL to preview the deployment: https://ortayli.vercel.app
+2. The moment you open the site, you will be blocked by a Secure Workspace lock screen.
+3. In the password field, input the shared project password: *NGP_ortayli*
+4. Press enter or click the arrow button to unlock the application.
 
-## Name
-Choose a self-explaining name for your project.
+## 6. CONNECTING THE FRONTEND TO THE BACKEND
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Once you are inside the Web Interface dashboard, look at the top menu bar.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+1. You will see an input box labeled **"BACKEND API"**.
+2. Paste the **MODEL_API_URL** (the Ngrok link ending in `/v1` that you just copied from the Colab output) into this box.
+3. Ensure the selected model is set to **custom-local-model**. The others will not be available.
+4. The UI is now fully connected to your running Google Colab instance. You can paste your buggy Java code in the left editor and click **"Generate Patch"** to see the LLM fix it in real time.
